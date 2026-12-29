@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نورة | بطاقة تعريف</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Amiri & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --burgundy-dark: #220509;
+            --burgundy-main: #3D0B12;
+            --burgundy-card: #2E080E;
+            --beige-gold: #E8D5B5;
+            --gold-accent: #C5A059;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(circle at top center, #52111B 0%, var(--burgundy-dark) 100%);
+            color: var(--beige-gold);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-amiri {
+            font-family: 'Amiri', serif;
+        }
+
+        /* Subtle Silk Background Pattern */
+        .silk-bg {
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(232, 213, 181, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Smooth Link Card Hover */
+        .link-card {
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .link-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(232, 213, 181, 0.65);
+            background-color: rgba(232, 213, 181, 0.12);
+        }
+
+        /* Fade in Animation */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4 sm:p-6">
+
+    <div class="silk-bg"></div>
+
+    <!-- Main Profile Card -->
+    <main class="relative z-10 w-full max-w-md mx-auto animate-fade-up">
+
+        <!-- Top Utility Bar -->
+        <div class="flex items-center justify-end mb-4 px-1">
+            <button onclick="copyProfileLink()" class="text-xs bg-[#E8D5B5]/15 border border-[#E8D5B5]/30 hover:bg-[#E8D5B5]/25 text-[#E8D5B5] px-3 py-1.5 rounded-full transition cursor-pointer flex items-center gap-1.5">
+                <span>مشاركة</span>
+                <span>🔗</span>
+            </button>
+        </div>
+
+        <!-- Luxury Card Container -->
+        <div class="bg-[#2E080E]/90 backdrop-blur-md border border-[#E8D5B5]/30 rounded-[2rem] p-6 sm:p-8 shadow-2xl text-center relative overflow-hidden">
+            
+            <!-- Decorative Corner Accents -->
+            <div class="absolute top-4 right-4 w-8 h-8 border-t border-r border-[#E8D5B5]/35 rounded-tr-xl pointer-events-none"></div>
+            <div class="absolute top-4 left-4 w-8 h-8 border-t border-l border-[#E8D5B5]/35 rounded-tl-xl pointer-events-none"></div>
+            <div class="absolute bottom-4 right-4 w-8 h-8 border-b border-r border-[#E8D5B5]/35 rounded-br-xl pointer-events-none"></div>
+            <div class="absolute bottom-4 left-4 w-8 h-8 border-b border-l border-[#E8D5B5]/35 rounded-bl-xl pointer-events-none"></div>
+
+            <!-- Monogram Avatar -->
+            <div class="relative w-24 h-24 mx-auto mb-4">
+                <div class="w-full h-full rounded-full bg-gradient-to-br from-[#E8D5B5] to-[#B8925A] p-[2px] shadow-xl">
+                    <div class="w-full h-full rounded-full bg-[#3D0B12] flex items-center justify-center">
+                        <span id="profile-initial" class="font-amiri text-4xl font-bold text-[#E8D5B5]">N</span>
+                    </div>
+                </div>
+                <span class="absolute bottom-1 left-1 w-6 h-6 rounded-full bg-[#E8D5B5] text-[#220509] text-xs flex items-center justify-center shadow-md font-bold" title="حساب موثق">✦</span>
+            </div>
+
+            <!-- Name & Handle -->
+            <h1 id="profile-name" class="font-amiri text-3xl sm:text-4xl font-bold text-[#E8D5B5] mb-1">نورة</h1>
+            <p id="profile-handle" class="text-xs tracking-[0.25em] text-[#E8D5B5]/65 uppercase mb-4">NOORA DIGITAL</p>
+
+            <!-- Bio -->
+            <p id="profile-bio" class="text-sm text-[#E8D5B5]/90 leading-relaxed font-light mb-6 max-w-xs mx-auto">
+                مصممة منتجات رقمية وبطاقات تفاعلية أنيقة ✨
+                أشارككم تصاميم تلهمكم وتجمّل مناسباتكم 🤍
+            </p>
+
+            <!-- Divider -->
+            <div class="flex items-center justify-center gap-3 mb-6">
+                <div class="h-px w-12 bg-[#E8D5B5]/30"></div>
+                <span class="text-[#E8D5B5]/60 text-xs">✦</span>
+                <div class="h-px w-12 bg-[#E8D5B5]/30"></div>
+            </div>
+
+            <!-- Social Links Stack -->
+            <div id="links-container" class="space-y-3 w-full">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Quick Copy Email / Contact Note -->
+            <div class="mt-6 pt-5 border-t border-[#E8D5B5]/15">
+                <p class="text-[11px] text-[#E8D5B5]/50 tracking-widest">
+                    صُنع بكل أناقة بواسطة <span class="text-[#E8D5B5]/85 font-bold">NOORA</span>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#E8D5B5] text-[#220509] px-5 py-2.5 rounded-full text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 z-[60]"></div>
+
+    <script>
+        // Default Profile Data
+        const defaultData = {
+            name: 'نورة',
+            handle: 'NOORA DIGITAL',
+            bio: 'مصممة منتجات رقمية وبطاقات تفاعلية أنيقة ✨\nأشارككم تصاميم تلهمكم وتجمّل مناسباتكم 🤍',
+            links: {
+                tiktok: 'https://www.tiktok.com/@no.a996?_r=1&_t=ZS-9Cbi6n45jBh',
+                whatsapp: 'https://wa.me/966533594470'
+            }
+        };
+
+        let profileData = { ...defaultData };
+
+        // Load from localStorage if available
+        try {
+            const saved = localStorage.getItem('noora_bio_card');
+            if (saved) {
+                profileData = JSON.parse(saved);
+            }
+        } catch (e) {
+            console.error('Could not load saved profile');
+        }
+
+        // Link Metadata
+        const linkItems = [
+            { key: 'tiktok', label: 'تيك توك', sub: 'TikTok', icon: '🎵', highlight: true },
+            { key: 'whatsapp', label: 'تواصل واتساب', sub: 'للطلبات والاستفسارات', icon: '💬' }
+        ];
+
+        // Render Profile UI
+        function renderProfile() {
+            document.getElementById('profile-name').textContent = profileData.name;
+            document.getElementById('profile-handle').textContent = profileData.handle;
+            document.getElementById('profile-bio').textContent = profileData.bio;
+
+            const firstChar = (profileData.handle || profileData.name || 'N').trim().charAt(0).toUpperCase();
+            document.getElementById('profile-initial').textContent = firstChar;
+
+            const container = document.getElementById('links-container');
+            container.innerHTML = linkItems
+                .filter(item => profileData.links[item.key] && profileData.links[item.key].trim() !== '')
+                .map(item => `
+                    <a href="${profileData.links[item.key]}" target="_blank" rel="noopener noreferrer"
+                       class="link-card w-full flex items-center justify-between px-4 py-3.5 rounded-2xl border ${item.highlight ? 'bg-[#E8D5B5] text-[#220509] border-[#E8D5B5]' : 'bg-[#3D0B12]/70 text-[#E8D5B5] border-[#E8D5B5]/25'} shadow-md">
+                        <div class="flex items-center gap-3 text-right">
+                            <span class="text-xl">${item.icon}</span>
+                            <div>
+                                <p class="text-sm font-bold leading-tight">${item.label}</p>
+                                <p class="text-[11px] ${item.highlight ? 'text-[#220509]/70' : 'text-[#E8D5B5]/60'}">${item.sub}</p>
+                            </div>
+                        </div>
+                        <span class="text-sm ${item.highlight ? 'text-[#220509]' : 'text-[#E8D5B5]/70'}">←</span>
+                    </a>
+                `).join('');
+        }
+
+        // Copy Profile Link / Share
+        function copyProfileLink() {
+            const textToCopy = `${profileData.name} | ${profileData.handle}\n${profileData.bio}\n${window.location.href}`;
+            const ta = document.createElement('textarea');
+            ta.value = textToCopy;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('تم نسخ بيانات البطاقة للمشاركة 📋');
+            } catch (e) {
+                showToast('تعذّر النسخ، جربي يدوياً');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            setTimeout(() => { toast.style.opacity = '0'; }, 2200);
+        }
+
+        // Initial Render
+        renderProfile();
+    </script>
+</body>
+</html>
